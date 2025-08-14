@@ -1,0 +1,67 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>North Rim Photography — Wedding Planner</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container" style="display:flex;align-items:center;gap:16px;justify-content:space-between">
+      <div class="brand">
+        <div class="logo">NR</div>
+        <div>
+          <div style="font-weight:800">North Rim Photography</div>
+          <div class="small">Wedding Planner & Budget Tracker</div>
+        </div>
+      </div>
+      <nav style="display:flex;gap:8px;align-items:center">
+        <a class="small" href="https://northrimphotography.com" target="_blank" rel="noreferrer">Website</a>
+        <span class="small">•</span>
+        <a class="small" href="https://instagram.com/northrimphotography" target="_blank" rel="noreferrer">@northrimphotography</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container" style="padding-top:28px;padding-bottom:96px">
+    <div class="grid grid-2" style="align-items:center">
+      <div>
+        <div class="badge">Private • One-time purchase • Local-only</div>
+        <h1 style="font-size:2rem;line-height:1.1;margin:.5rem 0 0">Plan with clarity. Book vendors. Track your budget in real time.</h1>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" onclick="openGate()">Enter Access Code</button>
+        </div>
+      </div>
+      <div class="card">
+        <ul style="margin:0;padding-left:18px;line-height:1.6">
+          <li>Daily checklist with pinning, due dates, and notes</li>
+          <li>Vendor hub: contacts, quotes, deposits, status, due dates</li>
+          <li>Smart budget with editable % allocations</li>
+          <li>Export/Import your data (local-only)</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container small" style="display:flex;align-items:center;justify-content:space-between;padding:10px 20px">
+      <div>© <span id="yr"></span> North Rim Photography — Built for engaged couples.</div>
+    </div>
+  </footer>
+  <script type="module">
+    import { ACCESS } from './config.js';
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    window.openGate = function(){
+      if(!ACCESS.codeRequired){ window.location.href='./app.html'; return; }
+      const code = prompt('Enter your access code:');
+      if(code && code.trim() === ACCESS.code){
+        localStorage.setItem('nrp_weddingplanner_unlocked', '1');
+        window.location.href = './app.html';
+      }else{
+        alert('Invalid code. Please check and try again.');
+      }
+    };
+  </script>
+</body>
+</html>
